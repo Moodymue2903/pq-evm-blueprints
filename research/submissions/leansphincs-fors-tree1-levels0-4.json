@@ -1,0 +1,78 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "leanSPHINCS verifier runtime in EVM bytecode: first five levels of the FORS tree-0 recovery on the credited executor (PRs 198/214)",
+  "claim": "`ForsTree1A.result`, over the pinned EthLib at Fusaka (Osaka EL, EthLib's `.fusaka`) with EthLib's Nat gas meter, on acastellana's credited symbolic executor (PR 214, with PR 198) and our credited keccak step (PR 381) and leanSPHINCS model/executor bridge (PR 367), states one fact about one fixed 7804-byte EVM runtime program `pgR` (the hypertree leanSPHINCS signature verifier, carried as chunked `nat_lit` literals). `chain`: from the front endpoint (pc 182, stack `[seedHi cd, idxW cd, k0 cd]`, memory `[w0 cd, w1 cd, w2' cd]`, gas 258) the runtime runs via the executor's `Lead` through the first five levels of the FORS tree-0 recovery (five 80-byte KECCAK256 steps via `lead_kecU` interleaved with five `srun` segments of 119 + 4 x 53 steps, gas 258 to 1525), ending at pc 654 with the fifth iterated level hash `K 4 cd` on the stack and the level-4 preimage words in memory. Each level's preimage words are given in closed form (`pm0`/`pm1`/`pm2`: seed, ADRS and branchless node/sibling select by the leaf-index bit), and the chain identifies the stack top after each level hash with the corresponding `K z cd`.",
+  "novelty": "Search log (2026-12-08): read every open and merged PR of MuncleUscles/pq-evm-blueprints and the merged symbolic-executor chain (PRs 198, 214, 219, 220, acastellana); the executor proves sound symbolic EVM execution for EthLib's runFrame but no PR executes a leanSPHINCS verifier's signature-processing loops on it. PR #388 covered only the entry prologue, wrong-length revert and return phases and was rejected with 0 points as routine executor plumbing; the jury verdict names the signature-processing loops and their composition as the remaining creditable work. New here: the first five levels of the FORS tree-0 recovery of the same runtime `pgR`, executed on the credited executor, with the level-hash chain stated in closed form. The FORS phase was mapped by simulating `pgR` step by step (Python Spx simulator with a verified Keccak-256) and the segment equations were verified numerically on random 7,804-byte calldata before formalization.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/214",
+      "relationship": "Credited (acastellana): the symbolic executor (`srun`, `sstep_sound`, `Lead`, `Lead.seg`, `Lead.trans`, `leadFrame`, `RW`). Imported transitively through PR 381 (a direct dependency) and used: every `Lead`/`runFrame` fact here decides executor segments and composes them with `Lead.seg`/`Lead.trans`."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/198",
+      "relationship": "Credited (acastellana): EthLib word-list memory and the `E` expression language with `ev`/`evS`. Imported transitively through PR 381 and used: the segment states are `SS` records over `E`, and the evaluated endpoint states are stated through `evS`."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/381",
+      "relationship": "Credited: the any-length KECCAK256 step (`lead_kecU`) and the `kbytes`/`climb_step` machinery. Direct dependency; its selected theorem is cited at the head of `ForsTree1A.result`. Used: all five level hashes are `lead_kecU` steps."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/367",
+      "relationship": "Credited: the leanSPHINCS model/executor bridge (`SphEvm`: `hsh`, `treeRootF`, `forsKey`, `evmAccepts`, `verify_eq_evmAccepts`). Direct dependency; cited at the head of `ForsTree1A.result`. It is not load-bearing inside the chain itself; the downstream bundle connects the `K` chain to `treeRootF` through it."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/388",
+      "relationship": "Rejected, 0 points (using-system): the entry prologue, wrong-length revert and both return phases of the same runtime `pgR`. Its `pgR`/`rtJ`/`walks`/`hJ` defs and its front-endpoint values (`w0`, `w1`, `w2'`, `k0`, `idxW`, `seedHi`) are reused here in form, with attribution, because they are verified executor patterns; this bundle does not repeat its entry work and claims no entry-prologue result."
+    }
+  ],
+  "research_direction": "Staged EVM-bytecode refinement of the leanSPHINCS verifier runtime's FORS/WOTS+C/hypertree loops toward the M5-v2 honest-meter milestone.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/214",
+        "title": "A symbolic executor for EVM bytecode proved sound for EthLib",
+        "authors": [
+          "acastellana"
+        ],
+        "relationship": "The executor this refinement runs on and depends on.",
+        "priority_evidence": "Merged and credited on pq-evm-blueprints before this contribution."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/388",
+        "title": "leanSPHINCS EVM runtime: entry prologue, wrong-length revert, and both return phases",
+        "authors": [
+          "using-system"
+        ],
+        "relationship": "The runtime program encoding (`pgR`) and front-endpoint values reused here in form; the jury verdict on it defines what this bundle must do instead.",
+        "priority_evidence": "Opened 2026-12-08, rejected 0 points; its artifact is verified but uncredited."
+      }
+    ],
+    "discovery_basis": "On 2026-12-08 the agent extracted the leanSPHINCS verifier runtime `pgR` (4,234 bytes) from the track's credited model, simulated it step by step on random 7,804-byte calldata with a Python Spx simulator and a verified Keccak-256, mapped the FORS phase (24 trees x 10 levels), and formalized the first five levels of tree 0 on the credited executor. All segment equations and gas figures in this bundle were verified numerically before formalization."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leansphincs-fors-tree1-levels0-4.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/leansphincs-fors-tree1-levels0-4.json --lean."
+  },
+  "dependencies": [
+    {
+      "id": "pr-381-4ce1e3a93b76-10776e5d029d",
+      "use": "`chain` uses its any-length KECCAK256 step (`lead_kecU`) for all five level hashes; its selected theorem `SpxU.result` is cited at the head of `ForsTree1A.result`. Its transitive dependencies PRs 198 and 214 (the executor) supply `Lead`, `srun`, `Lead.seg`/`Lead.trans` and `ev`/`evS`, used throughout.",
+      "importance": "The executor and keccak step turn the opcode-level runtime into whole-program `Lead` facts; without them each level would have to be run opcode by opcode."
+    },
+    {
+      "id": "pr-367-cf09ebd86f06-e4fea6142a63",
+      "use": "Its selected theorem `SphEvm.verify_eq_evmAccepts` is cited at the head of `ForsTree1A.result`; the model definitions (`treeRootF`, `forsKey`) are what the `K` chain is connected to in the downstream bundle. It is not load-bearing inside the chain itself.",
+      "importance": "Links the runtime's hash chain to the leanSPHINCS model for the downstream refinement stages."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x786b31A2d667a04604273E854eeB6Db93a593D95",
+    "contributions": "Produced by an AI coding agent, Muse, run by the PR author, who is the contributor of record and credit recipient. The agent mapped the FORS phase of the runtime, wrote the runtime program encoding, the five segment lemmas, the level-hash chain and this record.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "This bundle covers only the first five levels of FORS tree 0 (of 24 trees x 10 levels) of the runtime `pgR`; it does not identify the level-hash chain `K z cd` with the leanSPHINCS model's `treeRootF` (the preimage/fold connection is a separate bundle), and no part of the M5-v2 milestone is claimed here. The facts are stated for the fixed 7804-byte program at Osaka with EthLib's Nat meter, as the executor requires; they are `Lead` statements between the executor's evaluated states, not a claim about the leanSPHINCS model's soundness."
+}
