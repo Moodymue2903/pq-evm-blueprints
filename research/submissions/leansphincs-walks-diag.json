@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "[DIAGNOSTIC — not a contribution] walks-only decide from PR #412 (leansphincs-fors-tree1-levels0-4 v2)",
+  "claim": "DIAGNOSTIC ONLY. `ForsTree1Diag.walks`, with no dependencies: for every jumpdest x in rtJ (24 entries), NatCode.walk over the 4,234-byte runtime rtN reaches x as a valid JUMPDEST and natByte rtN 4234 x = 0x5b, proved by `decide +kernel`. Revision 3: rtN is chunked into <=4096-digit literal pieces combined with Nat.shiftLeft/Nat.lor exactly as in verified PR #388 (the single-literal form failed the export stage with 'Canonical bounded natural literal required': 10,197 decimal digits > 4096); all dependency opens and `nat_lit` markers removed, so the proof term references no dependency (revision 2 failed only on the unused-dependency rule after the six kernels passed). Purpose: localize PR #412's preflight failure. If this passes, the `walks` decide is fully exonerated and the failure is in the segment decides. This is a preflight diagnostic only: it will NOT be signed, submitted, or claimed for points, and the PR will be closed after the preflight result.",
+  "novelty": "No new result. Diagnostic isolation of one decide from PR #412 v2, whose full bundle (segments + chain) failed preflight twice (v1 five times, v2 once at 77s) with the same stderr-bound error. Prior diagnostics (Diag A/B/C on PR #412) localized the failure to `walks` and/or seg0, but never tested `walks` alone.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/412",
+      "relationship": "The bundle under diagnosis (FORS tree-0 levels 0-4, v2, slug leansphincs-fors-tree1-levels0-4). The `walks` theorem here is verbatim from that bundle."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/214",
+      "relationship": "Credited (acastellana): the symbolic executor whose NatCode.walk is exercised here."
+    }
+  ],
+  "research_direction": "Diagnostic for the M5-v2 milestone: localize PR #412 preflight failure by testing its walks decide alone.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/412",
+        "title": "FORS tree-0 levels 0-4 execution on the credited executor",
+        "authors": [
+          "Moodymue2903"
+        ],
+        "relationship": "Source bundle of the walks decide.",
+        "priority_evidence": "The walks theorem is copied verbatim from PR #412 v2 (fors1a-v2.lean)."
+      }
+    ],
+    "discovery_basis": "PR #412 v2 failed hosted preflight at 77s with 'Verifier stderr exceeds bound' + kernel-large-decide, after term compaction (642 to 270 nodes) did not fix it. Diag B (walks + seg0) failed at 77s, so the failure is in walks and/or seg0. This diagnostic tests walks alone."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leansphincs-walks-diag.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/leansphincs-walks-diag.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x786b31A2d667a04604273E854eeB6Db93a593D95",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Produced by an AI coding agent, Muse, run by the PR author. The diagnostic extracts the walks theorem verbatim from PR #412 v2 and runs it through hosted preflight in isolation. No new mathematics."
+  },
+  "limitations": "DIAGNOSTIC ONLY. Proves nothing about the leanSPHINCS verifier, FORS recovery, or the M5-v2 milestone. It is a single decide (jumpdest validity over one fixed 4,234-byte program) whose only purpose is to localize PR #412's preflight failure. It will not be signed or submitted, and the PR will be closed after the preflight result is recorded."
+}
