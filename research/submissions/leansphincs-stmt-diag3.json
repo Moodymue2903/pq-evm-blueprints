@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "[DIAGNOSTIC — not a contribution] canonical statement size of rtN + rtJ alone (PR #412)",
+  "claim": "DIAGNOSTIC ONLY. `ForsTree1StmtDiag3.result`: rtN and rtJ (verbatim, chunked) in a trivial equality hypothesis implying True, no walk/natByte, no decide. PR #742 measured 24,077 B for walks type + rtN + rtJ; PR #744 measured 811 B for walk/natByte alone; simulation predicts ~11,343 B for rtN + rtJ. This isolates whether rtN/rtJ render at about twice the simulation, which would explain PR #412 exceeding the 32,768-byte pilot limit. It will NOT be signed, submitted, or claimed for points, and the PR will be closed after the preflight result.",
+  "novelty": "No new result. Diagnostic measurement for PR #412, whose v7 bundle compiled but failed preflight with \"Canonical theorem and definitions exceed 32768-byte pilot limit\".",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/412",
+      "relationship": "The bundle under diagnosis (FORS tree-0 levels 0-4, slug leansphincs-fors-tree1-levels0-4)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/421",
+      "relationship": "Diagnostic PR (closed): walks decide alone PASSED preflight in 50s with rendered formal_statement 24,043 / 32,768 B."
+    }
+  ],
+  "research_direction": "Diagnostic for PR #412: account for the canonical statement size against the 32,768-byte pilot limit.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/421",
+        "title": "walks-only diagnostic",
+        "authors": [
+          "Moodymue2903"
+        ],
+        "relationship": "Source of rtN/rtJ and the walks type, copied verbatim.",
+        "priority_evidence": "rtN and rtJ are copied verbatim from the PR #421 rev 3 diagnostic source."
+      }
+    ],
+    "discovery_basis": "PR #412 v7 compiled and reached the canonical stage but exceeded the 32,768-byte pilot limit; simulation of semantics() under-predicts the walks statement by ~11,900 B, so the contributor must be identified empirically before restructuring the bundle."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leansphincs-stmt-diag3.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/leansphincs-stmt-diag3.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x786b31A2d667a04604273E854eeB6Db93a593D95",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Produced by an AI coding agent, Muse, run by the PR author. Diagnostic measurement only; no new mathematics."
+  },
+  "limitations": "DIAGNOSTIC ONLY. Proves nothing about the leanSPHINCS verifier, FORS recovery, or the M5-v2 milestone. It will not be signed or submitted, and the PR will be closed after the preflight result is recorded."
+}
