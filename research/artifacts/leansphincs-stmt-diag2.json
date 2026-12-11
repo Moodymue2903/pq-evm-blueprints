@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "imports": [
+    "EthLib.Execution.Proofs.Evm.Logic.NatCode"
+  ],
+  "source": "set_option autoImplicit false\nnamespace ForsTree1StmtDiag2\n\n/-- DIAGNOSTIC ONLY (not a contribution claim): measure the canonical\n    formal_statement rendering of EthLib walk/natByte references alone\n    (tiny literal arguments, no rtN/rtJ, no decide). PR #742 measured\n    24,077 B for the walks type + rtN + rtJ; simulation predicted\n    ~11,766 B. This isolates whether untrusted EthLib walk/natByte\n    definition closures account for the ~12,311 B gap. Will NOT be\n    signed or submitted; PR closed after the preflight result. -/\ntheorem result : (EthLib.Execution.Evm.Logic.NatCode.walk 0 0 0 0 0 = true ∧\n    EthLib.Execution.Evm.Logic.NatCode.natByte 0 0 0 = 0x5b) → True := fun _ => trivial\n\nend ForsTree1StmtDiag2\n",
+  "theorem": "ForsTree1StmtDiag2.result",
+  "dependencies": []
+}
