@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "imports": [
+    "EthLib.Execution.Proofs.Evm.Logic.NatCode"
+  ],
+  "source": "set_option autoImplicit false\nopen _root_.B_a6613e9e2e8fb6e6093894c5db704520713dbc7627f0ad376191b527fc40b6df.Spx\nopen _root_.B_b48ccc10447bc16470e108045c98e8bd5cc6b009250abf23cf54dca68ae9c205.Spx\nopen _root_.B_cf86c25f3e0eee00b3b45c3ab136eb3bfd8231578ebe798481d579880c5b91fa\nopen _root_.B_cf86c25f3e0eee00b3b45c3ab136eb3bfd8231578ebe798481d579880c5b91fa.SpxU\nnamespace ForsTree1StmtDiag8\nopen EthLib.Base EthLib.Execution.Evm\n\n/-- DIAGNOSTIC ONLY: rendered size of lead_kecU type alone. Not a contribution. -/\n\ntheorem leadK : type_of% @SpxU.lead_kecU := SpxU.result.1\n\ntheorem result : type_of% @SpxU.lead_kecU := leadK\n\nend ForsTree1StmtDiag8\n",
+  "theorem": "ForsTree1StmtDiag8.result",
+  "dependencies": [
+    {
+      "id": "pr-381-4ce1e3a93b76-10776e5d029d",
+      "bundle_hash": "cf86c25f3e0eee00b3b45c3ab136eb3bfd8231578ebe798481d579880c5b91fa"
+    }
+  ]
+}

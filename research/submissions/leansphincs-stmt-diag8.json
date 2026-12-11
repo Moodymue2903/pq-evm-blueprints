@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "[DIAGNOSTIC — not a contribution] canonical statement size of lead_kecU type alone (diagnostic)",
+  "claim": "DIAGNOSTIC ONLY. `ForsTree1StmtDiag8.result`: the lead_kecU type alone, to subtract from PR #767 diagnostic measurement of the PR #412 v13 chain statement. It will NOT be signed, submitted, or claimed for points, and the PR will be closed after the preflight result.",
+  "novelty": "No new result. Diagnostic measurement for PR #412, whose v7 bundle compiled but failed preflight with \"Canonical theorem and definitions exceed 32768-byte pilot limit\".",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/412",
+      "relationship": "The bundle under diagnosis (FORS tree-0 levels 0-4, slug leansphincs-fors-tree1-levels0-4)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/421",
+      "relationship": "Diagnostic PR (closed): walks decide alone PASSED preflight in 50s with rendered formal_statement 24,043 / 32,768 B."
+    }
+  ],
+  "research_direction": "Diagnostic for PR #412: account for the canonical statement size against the 32,768-byte pilot limit.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/421",
+        "title": "walks-only diagnostic",
+        "authors": [
+          "Moodymue2903"
+        ],
+        "relationship": "Source of rtN/rtJ and the walks type, copied verbatim.",
+        "priority_evidence": "rtN and rtJ are copied verbatim from the PR #421 rev 3 diagnostic source."
+      }
+    ],
+    "discovery_basis": "PR #412 v7 compiled and reached the canonical stage but exceeded the 32,768-byte pilot limit; simulation of semantics() under-predicts the walks statement by ~11,900 B, so the contributor must be identified empirically before restructuring the bundle."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leansphincs-stmt-diag8.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/leansphincs-stmt-diag8.json --lean."
+  },
+  "dependencies": [
+    {
+      "id": "pr-381-4ce1e3a93b76-10776e5d029d",
+      "use": "The any-length KECCAK256 step (lead_kecU) whose type is conjoined in the diagnostic theorem; also supplies kbytes and, transitively, Lead/St/Pg/W/mb.",
+      "importance": "Without the credited executor definitions the chain type cannot be stated; the diagnostic measures exactly that statement rendering."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x786b31A2d667a04604273E854eeB6Db93a593D95",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Produced by an AI coding agent, Muse, run by the PR author. Diagnostic measurement only; no new mathematics."
+  },
+  "limitations": "DIAGNOSTIC ONLY. Proves nothing about the leanSPHINCS verifier, FORS recovery, or the M5-v2 milestone. It will not be signed or submitted, and the PR will be closed after the preflight result is recorded."
+}
