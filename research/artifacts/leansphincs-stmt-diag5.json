@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "imports": [
+    "EthLib.Execution.Proofs.Evm.Logic.NatCode"
+  ],
+  "source": "set_option autoImplicit false\nnamespace ForsTree1StmtDiag5\n\n/-- DIAGNOSTIC ONLY (not a contribution claim): measure the canonical\n    formal_statement rendering of a tiny Nat.lor/Nat.shiftLeft definition\n    (5-digit chunks). PR #748 measured 23,512 B for rtN + rtJ against\n    ~11,493 B simulation; PR #751 showed imports do not change it. This\n    isolates whether the Nat.lor/Nat.shiftLeft definition closure\n    (~12,000 B) or the 10,200 decimal digits themselves account for the\n    gap. Will NOT be signed or submitted; PR closed after the result. -/\ndef small : Nat := Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft 12345 12800) 67890) 8272) 13579\n\ntheorem result : small = small → True := fun _ => trivial\n\nend ForsTree1StmtDiag5\n",
+  "theorem": "ForsTree1StmtDiag5.result",
+  "dependencies": []
+}
